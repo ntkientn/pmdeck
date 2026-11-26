@@ -10,17 +10,9 @@ const pmModules = [
         status: "active"
     },
     {
-        title: "Root-Cause Analysis Toolkit",
-        description: "Tìm nguyên nhân gốc của một vấn đề trong dự án bằng các method chuẩn.",
-        url: "https://ntkientn.github.io/pmdeck/advisor/rca/index.html",
-        icon: "fa-solid fa-arrow-up-right-dots", 
-        group: "advisors_analyzers",
-        status: "active"
-    },
-    {
         title: "SWOT Matrix Analytics",
         description: "Ma trận tương tác phân tích Điểm mạnh, Điểm yếu, Cơ hội & Thách thức cho dự án số hóa.",
-        url: "https://ntkientn.github.io/pmdeck/advisor/SWOT.html",
+        url: "https://ntkientn.github.io/pmdeck/SWOT.html",
         icon: "fa-table-cells-large",
         group: "advisors_analyzers",
         status: "active"
@@ -80,7 +72,7 @@ const pmModules = [
     {
         title: "PM Tools Reference",
         description: "Thư viện tổng hợp, đánh giá và phân loại ưu-nhược điểm các phần mềm quản trị phổ biến.",
-        url: "https://ntkientn.github.io/pmdeck/knowledge/pmtoolsref.html",
+        url: "https://ntkientn.github.io/pmdeck/pmtoolsref.html",
         icon: "fa-layer-group",
         group: "knowledge_assets",
         status: "active"
@@ -130,30 +122,27 @@ function launchModule(url, status) {
     window.location.href = url;
 }
 
-// HÀM BUILD BOARD 3 CỘT DÀN NGANG
 // HÀM BUILD BOARD 3 CỘT VÀ TẠO TAB MOBILE
 function buildTrelloBoard() {
     const board = document.getElementById('trelloBoard');
     const mobileTabs = document.getElementById('mobileTabs');
     board.innerHTML = '';
-    if(mobileTabs) mobileTabs.innerHTML = '';
+    if (mobileTabs) mobileTabs.innerHTML = '';
 
     const total = pmModules.length;
     const activeCount = pmModules.filter(m => m.status === 'active').length;
     document.getElementById('activeCounter').innerText = `${activeCount}/${total}`;
 
-    let columnIndex = 0;
-    const columnsArray = []; // Mảng chứa các cột để làm observer
+    const columnsArray = [];
 
     Object.keys(groupConfigs).forEach((groupKey, index) => {
         const columnModules = pmModules.filter(m => m.group === groupKey);
-        
+
         // 1. TẠO CỘT HTML
         const columnEl = document.createElement('div');
         columnEl.className = 'trello-column';
-        // Đặt ID cho cột để scroll đến
-        columnEl.id = `col-${index}`; 
-        
+        columnEl.id = `col-${index}`;
+
         let columnHTML = `
             <div class="column-header">
                 <i class="fa-solid ${groupConfigs[groupKey].icon}"></i> ${groupConfigs[groupKey].title}
@@ -185,35 +174,28 @@ function buildTrelloBoard() {
                 </div>
             `;
         });
-        columnHTML += `</div>`; 
+        columnHTML += `</div>`;
         columnEl.innerHTML = columnHTML;
         board.appendChild(columnEl);
         columnsArray.push(columnEl);
 
         // 2. TẠO NÚT TAB CHO MOBILE
-        if(mobileTabs) {
-            // Lấy từ khóa ngắn gọn cho tab: "Advisors", "Metrics", "Assets"
+        if (mobileTabs) {
             const shortName = groupConfigs[groupKey].title.split('&')[0].trim();
             const tabBtn = document.createElement('button');
             tabBtn.className = `tab-btn ${index === 0 ? 'active' : ''}`;
             tabBtn.innerText = shortName;
-            
-            // Xử lý sự kiện khi User click vào Tab
+
             tabBtn.addEventListener('click', () => {
-                // 1. TRƯỢT NGANG (Chuyển cột)
                 const scrollPos = columnEl.offsetLeft - board.offsetLeft;
-                board.scrollTo({ 
-                    left: scrollPos, 
-                    behavior: 'smooth' 
+                board.scrollTo({
+                    left: scrollPos,
+                    behavior: 'smooth'
                 });
 
-                // 2. CUỘN DỌC (Scroll to top của Board)
-                // Lấy vị trí mép trên của board so với toàn bộ trang web
                 const boardTop = board.getBoundingClientRect().top + window.scrollY;
-                
-                // Cuộn màn hình lên đầu Board (trừ đi 20px để cách mép trên cho thoáng)
                 window.scrollTo({
-                    top: boardTop - 20, 
+                    top: boardTop - 20,
                     behavior: 'smooth'
                 });
             });
@@ -224,27 +206,23 @@ function buildTrelloBoard() {
     // 3. INTERSECTION OBSERVER: Tự động đổi màu Tab khi User vuốt ngang
     if (window.IntersectionObserver && mobileTabs) {
         const observerOptions = {
-            root: board, // Khung theo dõi là thanh cuộn ngang của board
-            threshold: 0.6 // Cột chiếm 60% màn hình thì được coi là đang Active
+            root: board,
+            threshold: 0.6
         };
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    // Cột nào đang hiện trên màn hình, lấy index của cột đó
                     const activeIndex = entry.target.id.split('-')[1];
-                    // Xóa class active của tất cả các tab
                     const allTabs = mobileTabs.querySelectorAll('.tab-btn');
                     allTabs.forEach(tab => tab.classList.remove('active'));
-                    // Gắn lại class active cho tab tương ứng
-                    if(allTabs[activeIndex]) {
+                    if (allTabs[activeIndex]) {
                         allTabs[activeIndex].classList.add('active');
                     }
                 }
             });
         }, observerOptions);
 
-        // Kích hoạt theo dõi cho từng cột
         columnsArray.forEach(col => observer.observe(col));
     }
 }
