@@ -27,7 +27,7 @@ body {
     background-color: var(--bg-main);
     color: var(--text-main);
     min-height: 100vh;
-    padding: 1rem 1.5rem; /* Padding top/bottom = 1rem, left/right = 1.5rem*/
+    padding: 1.5rem 1.5rem; /* Padding top/bottom = 1.5rem, left/right = 1.5rem */
     position: relative;
     overflow-x: hidden;
     display: flex;
@@ -86,24 +86,7 @@ body {
     flex-grow: 1;
 }
 
-/* BACK BUTTON & HEADER */
-.back-to-hub {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    color: var(--accent-cyan);
-    text-decoration: none;
-    font-size: 0.80rem;
-    font-weight: 400;
-    margin-bottom: 1.5rem;
-    transition: all 0.2s ease;
-    width: fit-content;
-}
-.back-to-hub:hover {
-    color: #fff;
-    transform: translateX(-3px);
-}
-
+/* HEADER */
 header {
     display: flex;
     align-items: flex-start; /* Kéo toàn bộ nội dung neo lên mép trên (Top) */
@@ -318,9 +301,39 @@ footer {
     text-align: center;
     margin-top: auto;
     padding: 2.5rem 0 1rem 0;
-    color: #475569;
+    color: var(--text-muted);
     font-size: 0.85rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    line-height: 1.6;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.footer-brand {
+    color: #cbd5e1;
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+.webnet-link {
+    color: var(--accent-cyan);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(34, 211, 238, 0.35);
+    padding-bottom: 1px;
+    transition: color 0.2s ease, border-color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.webnet-link:hover {
+    color: #ffffff;
+    border-bottom-color: var(--accent-cyan);
+    text-shadow: 0 0 10px rgba(34, 211, 238, 0.45);
+}
+
+.footer-copy {
+    color: #64748b;
+    font-size: 0.8rem;
 }
 
 /* RESPONSIVE CHO MOBILE/TABLET */
@@ -352,7 +365,7 @@ footer {
         display: flex;
         flex-direction: column;
         align-items: flex-end;
-        align-self: right;
+        align-self: center;
     }
 
     .header-title p {
@@ -386,7 +399,6 @@ footer {
     }
 
     /* Tối ưu lại không gian âm (Whitespace) cho Mobile */
-    
     .cards-vertical-list {
         gap: 1rem; /* Ép khoảng cách giữa các thẻ Card gần lại (thay vì 1.5rem như desktop) */
     }
