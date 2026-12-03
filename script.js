@@ -12,7 +12,7 @@ const pmModules = [
     {
         title: "SWOT Matrix Analytics",
         description: "Ma trận tương tác phân tích Điểm mạnh, Điểm yếu, Cơ hội & Thách thức cho dự án số hóa.",
-        url: "https://ntkientn.github.io/pmdeck/SWOT.html",
+        url: "https://ntkientn.github.io/pmdeck/advisor/SWOT.html",
         icon: "fa-table-cells-large",
         group: "advisors_analyzers",
         status: "active"
